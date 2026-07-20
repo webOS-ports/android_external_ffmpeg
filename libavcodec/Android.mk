@@ -32,7 +32,7 @@ ifeq ($(CONFIG_LIBDAV1D),yes)
   LOCAL_STATIC_LIBRARIES += libdav1d
 endif
 
-ifneq ($(ARCH_ARM_HAVE_NEON),)
+ifneq ($(filter arm arm64,$(TARGET_ARCH)),)
   LOCAL_SRC_FILES += neon/mpegvideo.c
 endif
 
@@ -61,7 +61,7 @@ ifeq ($(CONFIG_LIBDAV1D),yes)
   LOCAL_STATIC_LIBRARIES += libdav1d
 endif
 
-ifneq ($(ARCH_ARM_HAVE_NEON),)
+ifneq ($(filter arm arm64,$(TARGET_ARCH)),)
   LOCAL_SRC_FILES += neon/mpegvideo.c
 endif
 
